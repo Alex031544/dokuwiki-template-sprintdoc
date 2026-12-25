@@ -31,11 +31,11 @@
         &:focus,
         &:active {
             min-height: @icon-size;
-            background-color: @ini_button_color;
-            border: solid 1px @ini_button_background;
+            background-color: @spr_button_color;
+            border: solid 1px @spr_button_background;
 
             &::after {
-                background-color: @ini_button_background;
+                background-color: @spr_button_background;
             }
         }
 
@@ -61,7 +61,7 @@
             min-width: (@toggle-showsidebar_width + 0.1); /* must be a bit a wider than @toggle-showsidebar_width to hide right border */
             width: @main-ico-dummy;
             border-radius: @fix_border-radius;
-            color: @ini_nav_menu_color;
+            color: @spr_nav_menu_color;
             text-decoration: none;
             box-sizing: border-box;
 
@@ -77,9 +77,9 @@
             &:hover,
             &:focus,
             &:active {
-                background-color: @ini_nav_menu_hover_bg;
-                border-color: @ini_nav_menu_hover_color;
-                color: @ini_nav_menu_hover_color;
+                background-color: @spr_nav_menu_hover_bg;
+                border-color: @spr_nav_menu_hover_color;
+                color: @spr_nav_menu_hover_color;
             }
         }
     }
@@ -99,9 +99,9 @@
             top: 0;
             bottom: 0;
             min-height: @icon-size;
-            background-color: @ini_button_color;
-            border: solid 1px @ini_button_background;
-            color: @ini_button_background;
+            background-color: @spr_button_color;
+            border: solid 1px @spr_button_background;
+            color: @spr_button_background;
         }
     }
 
@@ -128,7 +128,7 @@
 
         button[type="submit"] {
             border: solid 1px transparent;
-            border-right-color: @ini_border;
+            border-right-color: @spr_border;
             margin-left: -(@icon-size);
 
             &::after {
@@ -138,14 +138,14 @@
                 bottom: 15%;
                 width: 1px;
                 left: -1px;
-                background-color: @ini_border;
+                background-color: @spr_border;
                 transition: @transition background-color;
             }
         }
 
         div.ajax_qsearch {
             box-shadow: none;
-            background-color: #FFF;
+            background-color: @spr_background;
             padding: 0;
 
             strong {

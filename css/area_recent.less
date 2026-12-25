@@ -11,11 +11,11 @@
                 color: @color-editBox;
 
                 &.positive {
-                    background-color: #cfc;
+                    background-color: var(--spr-diff-added, #cfc);
                 }
 
                 &.negative {
-                    background-color: #fdd;
+                    background-color: var(--spr-diff-deleted, #fdd);
                 }
             }
         }
@@ -58,7 +58,7 @@
 
     /* + + + + +  view of differents  + + + + + */
     a.difflink {
-        color: @ini_existing;
+        color: @spr_existing;
 
         * {
             color: inherit;
@@ -67,10 +67,10 @@
 
     .diffnav {
         a {
-            background-color: @ini_background_site;
-            border: solid 1px @ini_background_site;
+            background-color: @spr_background_site;
+            border: solid 1px @spr_background_site;
             border-radius: @ini_default_border_radius;
-            color: @ini_nav_menu_color;
+            color: @spr_nav_menu_color;
             transition: @transition background-color, @transition color, @transition border-color;
 
             &::before {
@@ -82,9 +82,9 @@
             &:hover,
             &:focus,
             &:active {
-                background-color: @ini_nav_menu_color;
-                border: solid 1px @ini_nav_menu_color;
-                color: @ini_background_site;
+                background-color: @spr_nav_menu_color;
+                border: solid 1px @spr_nav_menu_color;
+                color: @spr_background_site;
 
                 &::before {
                     background-color: inherit;
@@ -95,8 +95,8 @@
     }
 
     table.diff {
-        background-color: #fff;
-        border: solid 1px #fff;
+        background-color: @spr_background;
+        border: solid 1px @spr_background;
         border-top-width: 10px;
         border-bottom-width: 10px;
 
@@ -110,40 +110,40 @@
         }
 
         th {
-            background-color: @ini_background;
-            color: @ini_text;
+            background-color: @spr_background;
+            color: @spr_text;
             padding-top: 10px;
             padding-bottom: 10px;
 
             &.minor {
-                color: #999;
+                color: var(--spr-diff-minor, #999);
             }
         }
 
         td {
             &.diff-blockheader {
-                background-color: #cfc;
+                background-color: var(--spr-diff-added, #cfc);
                 color: @color-editBox;
             }
 
             &.diff-context {
-                background-color: #eee;
+                background-color: var(--spr-diff-context, #eee);
                 color: @color-editBox;
             }
         }
 
         .diff-addedline {
-            background-color: #cfc;
+            background-color: var(--spr-diff-added, #cfc);
             color: @color-editBox;
 
             strong {
                 background-color: transparent;
-                color: #f00;
+                color: var(--spr-diff-strong, #f00);
             }
         }
 
         .diff-deletedline {
-            background-color: #fdd;
+            background-color: var(--spr-diff-deleted, #fdd);
             color: @color-editBox;
 
             * {
@@ -152,7 +152,7 @@
 
             strong {
                 background-color: transparent;
-                color: #f00;
+                color: var(--spr-diff-strong, #f00);
             }
         }
     }

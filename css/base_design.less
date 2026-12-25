@@ -5,7 +5,7 @@
 
 
 html, body {
-    background-color: @ini_background_site;
+    background-color: @spr_background_site;
 }
 
 /* highlight selected tool */
@@ -26,7 +26,7 @@ html, body {
     .page ol li,
     .page ul li,
     .aside ul li {
-        color: @ini_text;
+        color: @spr_text;
     }
 
     .pageId {
@@ -39,14 +39,14 @@ html, body {
 
         span {
             font-size: @font-size-small;
-            border: solid @ini_background_alt;
+            border: solid @spr_background_alt;
             border-width: 1px 1px 0;
-            background-color: @ini_background_site;
-            color: @ini_text_alt;
+            background-color: @spr_background_site;
+            color: @spr_text_alt;
             padding: .1em .35em;
             border-top-left-radius: 2px;
             border-top-right-radius: 2px;
-            box-shadow: 0 0 .5em @ini_text_alt;
+            box-shadow: 0 0 .5em @spr_text_alt;
             display: block;
         }
     }
@@ -55,7 +55,7 @@ html, body {
         clear: both;
         overflow: hidden;
         word-wrap: break-word;
-        background: @ini_background;
+        background: @spr_background;
         color: inherit;
         padding: @page_padding-top @margin-default @margin-default;
 
@@ -244,51 +244,51 @@ small,
 
     // SPR-926: darker colors for accessibility
     .es6 {
-        color: #00832B;
+        color: var(--spr-syntax-es6, #00832B);
     }
 
     .kw5 {
-        color: #005D00;
+        color: var(--spr-syntax-kw5, #005D00);
     }
 
     .kw6 {
-        color: #DC0075;
+        color: var(--spr-syntax-kw6, #DC0075);
     }
 
     .nu0 {
-        color: #A74DA7;
+        color: var(--spr-syntax-nu0, #A74DA7);
     }
 
     .re3 {
-        color: #DE1B1B;
+        color: var(--spr-syntax-re3, #DE1B1B);
     }
 
     .re4 {
-        color: #007F6F;
+        color: var(--spr-syntax-re4, #007F6F);
     }
 
     .br0, .sy0 {
-        color: #248124;
+        color: var(--spr-syntax-br0, #248124);
     }
 
     .co1, .coMULTI, .sc-1 {
-        color: #707070;
+        color: var(--spr-syntax-comment, #707070);
     }
 
     .co2, .sy1 {
-        color: #108400;
+        color: var(--spr-syntax-co2, #108400);
     }
 
     .co3, .sy4 {
-        color: #008070;
+        color: var(--spr-syntax-co3, #008070);
     }
 
     .kw1, .kw8 {
-        color: #747400;
+        color: var(--spr-syntax-kw1, #747400);
     }
 
     .re1, .st0, .st_h {
-        color: #DD0000;
+        color: var(--spr-syntax-re1, #DD0000);
     }
 }
 
@@ -374,15 +374,15 @@ ol ol ol ol ol {
 .dokuwiki {
     table.inline tr:hover {
         th {
-            background-color: fade(@ini_background_alt, 50%);
+            background-color: @spr_background_alt_fade_50;
         }
 
         td {
-            background-color: fade(@ini_background_alt, 80%);
-            color: @ini_text_alt;
+            background-color: @spr_background_alt_fade_80;
+            color: @spr_text_alt;
 
             *:not(button,a) {
-                color: @ini_text_alt;
+                color: @spr_text_alt;
             }
         }
     }
@@ -392,7 +392,7 @@ table {
     border-collapse: collapse;
     empty-cells: show;
     border-spacing: 0;
-    border: 1px solid @ini_border;
+    border: 1px solid @spr_border;
     font-size: @font-size-default;
     line-height: 140%;
 }
@@ -411,17 +411,17 @@ td {
     padding: .3em .5em;
     margin: 0;
     vertical-align: top;
-    border: 1px solid @ini_border;
+    border: 1px solid @spr_border;
 }
 
 th {
     font-weight: bold;
-    background-color: @ini_background_alt;
-    color: @ini_text_alt;
+    background-color: @spr_background_alt;
+    color: @spr_text_alt;
     text-align: left;
 
     a {
-        color: @ini_link_alt;
+        color: @spr_link_alt;
     }
 }
 
@@ -435,7 +435,7 @@ a {
     &:link,
     &:visited {
         text-decoration: none;
-        color: @ini_link; // links to non wikipages (external links)
+        color: @spr_link; // links to non wikipages (external links)
     }
 
     &:hover,
@@ -449,7 +449,7 @@ img {
     display: inline-block;
     border-width: 0;
     vertical-align: middle;
-    color: #666;
+    color: var(--spr-muted-color, #666);
     background-color: transparent;
     font-style: italic;
     height: auto;
@@ -469,8 +469,8 @@ button img {
 }
 
 hr {
-    border-top: solid @ini_border;
-    border-bottom: solid @ini_background_site;
+    border-top: solid @spr_border;
+    border-bottom: solid @spr_background_site;
     border-width: 1px 0;
     height: 0;
     text-align: center;
@@ -490,8 +490,8 @@ em abbr {
 }
 
 mark {
-    background-color: @ini_highlight;
-    color: @ini_highlight_text;
+    background-color: @spr_highlight;
+    color: @spr_highlight_text;
 }
 
 pre,
@@ -548,7 +548,7 @@ code:not([class]) {
 }
 
 blockquote {
-    border: solid @ini_border;
+    border: solid @spr_border;
     border-width: 0 0 0 .25em;
     font-size: @font-size-default;
     line-height: 140%;

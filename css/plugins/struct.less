@@ -23,7 +23,7 @@
 
         th {
             a {
-                color: @ini_link_alt;
+                color: @spr_link_alt;
             }
         }
 
@@ -54,9 +54,9 @@
                 overflow-x: hidden;
                 background: transparent url("svg.php?svg=file-export.svg&f=existing") left center no-repeat;
                 background-size: auto 20px;
-                border: solid 1px @ini_border;
+                border: solid 1px @spr_border;
                 border-radius: 0 0 @fix_border-radius @fix_border-radius;
-                color: @ini_existing;
+                color: @spr_existing;
                 font-size: @font-size-small;
                 line-height: 1;
                 margin-top: -1px;
@@ -66,9 +66,9 @@
                 &:hover,
                 &:focus,
                 &:active {
-                    background-color: @ini_existing;
+                    background-color: @spr_existing;
                     background-image: url("svg.php?svg=file-export.svg&f=background");
-                    border-color: @ini_existing;
+                    border-color: @spr_existing;
                     //color: @ini_background;
                     text-decoration: none;
                 }
@@ -80,7 +80,7 @@
         margin-right: 0;
 
         th {
-            background-color: @ini_background_alt;
+            background-color: @spr_background_alt;
         }
     }
 
@@ -171,10 +171,10 @@ form {
                 cursor: pointer;
                 box-shadow: none;
                 background-image: none;
-                background-color: @ini_button_background;
-                border: 1px solid @ini_button_background;
+                background-color: @spr_button_background;
+                border: 1px solid @spr_button_background;
                 border-radius: @fix_border-radius;
-                color: @ini_button_color;
+                color: @spr_button_color;
                 vertical-align: top;
                 margin-top: .3em;
                 padding: .3em @grid;
@@ -183,8 +183,8 @@ form {
                 &:hover,
                 &:active,
                 &:focus {
-                    background-color: @ini_button_color;
-                    color: @ini_button_background;
+                    background-color: @spr_button_color;
+                    color: @spr_button_background;
                 }
 
                 + p {

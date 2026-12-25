@@ -1,0 +1,257 @@
+:root {
+    color-scheme: light;
+    --spr-background-site: @ini_background_site;
+    --spr-text-webframe: @ini_text_webframe;
+    --spr-nav-menu-color: @ini_nav_menu_color;
+    --spr-nav-menu-hover-color: @ini_nav_menu_hover_color;
+    --spr-nav-menu-hover-bg: @ini_nav_menu_hover_bg;
+    --spr-background: @ini_background;
+    --spr-text: @ini_text;
+    --spr-background-neu: @ini_background_neu;
+    --spr-text-neu: @ini_text_neu;
+    --spr-background-page-header: @ini_background_page_header;
+    --spr-border-light: @ini_border_light;
+    --spr-background-page-footer: @ini_background_page_footer;
+    --spr-highlight: @ini_highlight;
+    --spr-highlight-text: @ini_highlight_text;
+    --spr-existing: @ini_existing;
+    --spr-missing: @ini_missing;
+    --spr-link: @ini_link;
+    --spr-button-color: @ini_button_color;
+    --spr-button-background: @ini_button_background;
+    --spr-background-alt: @ini_background_alt;
+    --spr-text-alt: @ini_text_alt;
+    --spr-link-alt: @ini_link_alt;
+    --spr-border: @ini_border;
+    --spr-muted-color: #666666;
+    --spr-wikiicons-border: #CCCCCC;
+    --spr-suggestion-zebra: #EEEEEE;
+    --spr-message-border: #EEBBBB;
+    --spr-control-color: #333333;
+    --spr-control-background: #EEEEEE;
+    --spr-control-border: #CCCCCC;
+    --spr-control-focus: #999999;
+    --spr-background-darker: rgba(230, 230, 230, .2);
+    --spr-shadow-color: rgba(153, 153, 153, .5);
+    --spr-existing-fade: fade(@ini_existing, 50%);
+    --spr-background-alt-fade-50: fade(@ini_background_alt, 50%);
+    --spr-background-alt-fade-80: fade(@ini_background_alt, 80%);
+    --spr-nav-menu-color-fade-80: fade(@ini_nav_menu_color, 80%);
+    --spr-highlight-odd: fade(@ini_background, 95%);
+    --spr-highlight-even: fade(@ini_text, 5%);
+    --spr-control-hover: #DDDDDD;
+    --spr-control-gradient: linear-gradient(to bottom, #FFFFFF 0%, #F4F4F4 30%, #EEEEEE 99%, #CCCCCC 99%);
+    --spr-control-gradient-hover: linear-gradient(to bottom, #FFFFFF 0%, #F4F4F4 30%, #DDDDDD 99%, #BBBBBB 99%);
+    --spr-diff-added: #CCFFCC;
+    --spr-diff-deleted: #FFDDDD;
+    --spr-diff-context: #EEEEEE;
+    --spr-diff-strong: #FF0000;
+    --spr-diff-minor: #999999;
+    --spr-syntax-es6: #00832B;
+    --spr-syntax-kw5: #005D00;
+    --spr-syntax-kw6: #DC0075;
+    --spr-syntax-nu0: #A74DA7;
+    --spr-syntax-re3: #DE1B1B;
+    --spr-syntax-re4: #007F6F;
+    --spr-syntax-br0: #248124;
+    --spr-syntax-comment: #707070;
+    --spr-syntax-co2: #108400;
+    --spr-syntax-co3: #008070;
+    --spr-syntax-kw1: #747400;
+    --spr-syntax-re1: #DD0000;
+    --spr-approve-draft: #FDB1B1;
+    --spr-approve-ready: #94BFFB;
+    --spr-approve-approved: #94FB94;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --spr-background-site: #101418;
+    --spr-text-webframe: #C7D0D9;
+    --spr-nav-menu-color: #A8C7E7;
+    --spr-nav-menu-hover-color: #8FC7EE;
+    --spr-nav-menu-hover-bg: #1C2630;
+    --spr-background: #181D23;
+    --spr-text: #E6EDF3;
+    --spr-background-neu: #20262D;
+    --spr-text-neu: #B8C2CC;
+    --spr-background-page-header: #20262D;
+    --spr-border-light: #36414D;
+    --spr-background-page-footer: #D7E0E8;
+    --spr-highlight: #4A3A17;
+    --spr-highlight-text: #FFF3C4;
+    --spr-existing: #8FC7EE;
+    --spr-missing: #FF8A95;
+    --spr-link: #8FC7EE;
+    --spr-button-color: #101418;
+    --spr-button-background: #8FC7EE;
+    --spr-background-alt: #242C34;
+    --spr-text-alt: #D5DEE7;
+    --spr-link-alt: #B3D7FF;
+    --spr-border: #4A5662;
+    --spr-muted-color: #B8C2CC;
+    --spr-wikiicons-border: #4A5662;
+    --spr-suggestion-zebra: #242C34;
+    --spr-message-border: #4A5662;
+    --spr-control-color: #E6EDF3;
+    --spr-control-background: #20262D;
+    --spr-control-border: #4A5662;
+    --spr-control-focus: #A8C7E7;
+    --spr-background-darker: rgba(0, 0, 0, .25);
+    --spr-shadow-color: rgba(0, 0, 0, .65);
+    --spr-existing-fade: rgba(143, 199, 238, .5);
+    --spr-background-alt-fade-50: rgba(36, 44, 52, .5);
+    --spr-background-alt-fade-80: rgba(36, 44, 52, .8);
+    --spr-nav-menu-color-fade-80: rgba(168, 199, 231, .8);
+    --spr-highlight-odd: rgba(24, 29, 35, .95);
+    --spr-highlight-even: rgba(230, 237, 243, .05);
+    --spr-control-hover: #323D47;
+    --spr-control-gradient: linear-gradient(to bottom, #2A333C 0%, #242C34 30%, #20262D 99%, #161C22 99%);
+    --spr-control-gradient-hover: linear-gradient(to bottom, #3A4652 0%, #323D47 30%, #2A333C 99%, #1C2630 99%);
+    --spr-diff-added: #173622;
+    --spr-diff-deleted: #3A2227;
+    --spr-diff-context: #242C34;
+    --spr-diff-strong: #FF8A95;
+    --spr-diff-minor: #AAB4BE;
+    --spr-syntax-es6: #56D364;
+    --spr-syntax-kw5: #7EE787;
+    --spr-syntax-kw6: #FF7BCE;
+    --spr-syntax-nu0: #D2A8FF;
+    --spr-syntax-re3: #FF7B72;
+    --spr-syntax-re4: #39C5CF;
+    --spr-syntax-br0: #7EE787;
+    --spr-syntax-comment: #AAB4BE;
+    --spr-syntax-co2: #7EE787;
+    --spr-syntax-co3: #39C5CF;
+    --spr-syntax-kw1: #E3B341;
+    --spr-syntax-re1: #FF7B72;
+    --spr-approve-draft: #5A2D35;
+    --spr-approve-ready: #233E5A;
+    --spr-approve-approved: #234A32;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+        color-scheme: dark;
+        --spr-background-site: #101418;
+        --spr-text-webframe: #C7D0D9;
+        --spr-nav-menu-color: #A8C7E7;
+        --spr-nav-menu-hover-color: #8FC7EE;
+        --spr-nav-menu-hover-bg: #1C2630;
+        --spr-background: #181D23;
+        --spr-text: #E6EDF3;
+        --spr-background-neu: #20262D;
+        --spr-text-neu: #B8C2CC;
+        --spr-background-page-header: #20262D;
+        --spr-border-light: #36414D;
+        --spr-background-page-footer: #D7E0E8;
+        --spr-highlight: #4A3A17;
+        --spr-highlight-text: #FFF3C4;
+        --spr-existing: #8FC7EE;
+        --spr-missing: #FF8A95;
+        --spr-link: #8FC7EE;
+        --spr-button-color: #101418;
+        --spr-button-background: #8FC7EE;
+        --spr-background-alt: #242C34;
+        --spr-text-alt: #D5DEE7;
+        --spr-link-alt: #B3D7FF;
+        --spr-border: #4A5662;
+    --spr-muted-color: #B8C2CC;
+    --spr-wikiicons-border: #4A5662;
+    --spr-suggestion-zebra: #242C34;
+    --spr-message-border: #4A5662;
+    --spr-control-color: #E6EDF3;
+    --spr-control-background: #20262D;
+    --spr-control-border: #4A5662;
+    --spr-control-focus: #A8C7E7;
+        --spr-background-darker: rgba(0, 0, 0, .25);
+        --spr-shadow-color: rgba(0, 0, 0, .65);
+        --spr-existing-fade: rgba(143, 199, 238, .5);
+        --spr-background-alt-fade-50: rgba(36, 44, 52, .5);
+        --spr-background-alt-fade-80: rgba(36, 44, 52, .8);
+        --spr-nav-menu-color-fade-80: rgba(168, 199, 231, .8);
+        --spr-highlight-odd: rgba(24, 29, 35, .95);
+        --spr-highlight-even: rgba(230, 237, 243, .05);
+        --spr-control-hover: #323D47;
+        --spr-control-gradient: linear-gradient(to bottom, #2A333C 0%, #242C34 30%, #20262D 99%, #161C22 99%);
+        --spr-control-gradient-hover: linear-gradient(to bottom, #3A4652 0%, #323D47 30%, #2A333C 99%, #1C2630 99%);
+        --spr-diff-added: #173622;
+        --spr-diff-deleted: #3A2227;
+        --spr-diff-context: #242C34;
+        --spr-diff-strong: #FF8A95;
+        --spr-diff-minor: #AAB4BE;
+        --spr-syntax-es6: #56D364;
+        --spr-syntax-kw5: #7EE787;
+        --spr-syntax-kw6: #FF7BCE;
+        --spr-syntax-nu0: #D2A8FF;
+        --spr-syntax-re3: #FF7B72;
+        --spr-syntax-re4: #39C5CF;
+        --spr-syntax-br0: #7EE787;
+        --spr-syntax-comment: #AAB4BE;
+        --spr-syntax-co2: #7EE787;
+        --spr-syntax-co3: #39C5CF;
+        --spr-syntax-kw1: #E3B341;
+        --spr-syntax-re1: #FF7B72;
+        --spr-approve-draft: #5A2D35;
+        --spr-approve-ready: #233E5A;
+        --spr-approve-approved: #234A32;
+    }
+}
+
+#dokuwiki__usertools.nav-usertools ul li.theme-control {
+    display: inline-block;
+    float: right;
+}
+
+#dokuwiki__usertools.nav-usertools ul li.theme-control[hidden] {
+    display: none !important;
+}
+
+#dokuwiki__usertools.nav-usertools ul li.theme-control > button {
+    display: block;
+    min-width: 2rem;
+    min-height: 1.75rem;
+    padding: .2rem;
+}
+
+#dokuwiki__usertools.nav-usertools ul li.theme-control > button svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vertical-align: middle;
+}
+
+#dokuwiki__usertools.nav-usertools ul li.theme-control > button:hover svg,
+#dokuwiki__usertools.nav-usertools ul li.theme-control > button:focus svg {
+    fill: none;
+    stroke: currentColor;
+}
+
+.theme-toggle .theme-icon-sun {
+    display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .theme-icon-sun {
+    display: block;
+}
+
+:root[data-theme="dark"] .theme-toggle .theme-icon-moon {
+    display: none;
+}
+
+#dokuwiki__usertools.nav-usertools.theme-only {
+    position: fixed;
+    top: .4rem;
+    right: .4rem;
+    left: auto;
+    z-index: 1000;
+    margin: 0;
+}
+
+#dokuwiki__usertools.nav-usertools.theme-only ul {
+    margin: 0;
+}

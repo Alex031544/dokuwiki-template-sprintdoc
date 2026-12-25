@@ -8,10 +8,10 @@
 @font_family_screen:       arial, sans-serif;
 @font_family_print:        "Times New Roman", serif;
 
-@nav_direct_background:    @ini_background;
-@nav_direct_color:         @ini_existing;
+@nav_direct_background:    @spr_background;
+@nav_direct_color:         @spr_existing;
 
-@background_darker:        rgba(230,230,230, .2);
+@background_darker:        @spr_background_darker;
 @ini_sidebar_width:        (100 - @ini_site_width) - 4;
 
 @height-context-bar:       50px;
@@ -29,11 +29,11 @@
 
 @transition:               ease-out .30s;
 
-@box-shadow-offset:        .1em .1em .1em rgba(153,153,153,.5); // tabinclude
-@box-shadow:               0 0 .5em rgba(153,153,153,.5); // pagetoolbox hover
-@box-shadow-colored:       0 0 .5em fade(@ini_existing, 50%);
-@box-shadow-right-bottom:  .1em .3rem .5em rgba(153,153,153,.5);
-@box-shadow-bottom:        0 .1em .5em rgba(153,153,153,.5); // qc-wrapper (breadcrumb), struct inline-editor
+@box-shadow-offset:        .1em .1em .1em @spr_shadow_color; // tabinclude
+@box-shadow:               0 0 .5em @spr_shadow_color; // pagetoolbox hover
+@box-shadow-colored:       0 0 .5em @spr_existing_fade;
+@box-shadow-right-bottom:  .1em .3rem .5em @spr_shadow_color;
+@box-shadow-bottom:        0 .1em .5em @spr_shadow_color; // qc-wrapper (breadcrumb), struct inline-editor
 
 /* + + +  for programmers customizing  + + + */
 @fix_border-radius:        3px;           // inputs, editbox (textarea), buttons, content, code, quicksearch, msg
@@ -49,24 +49,24 @@
 
 @formfield_min-height:     2rem;          // min-height for input, textarea, select, keygen
 
-@code-background:          #F6F6F6; /* code, pre, samp, kbd */
+@code-background:          @spr_background_alt; /* code, pre, samp, kbd */
 
 /* icons */
-@noopentasks-background:   #ECECEC; /* metabox tabs + num in icons + tabinclude */
-@noopentasks-border:       #BBB; /* metabox tabs + num in icons + code, pre, samp, kbd */
-@noopentasks-color:        #666; /* metabox tabs + num in icons + code, pre, samp, kbd */
-@wikiicons-border:         #CCC; /* usertools, breadcrumbs icons, pagetools box-hover */
+@noopentasks-background:   @spr_background_site; /* metabox tabs + num in icons + tabinclude */
+@noopentasks-border:       @spr_border; /* metabox tabs + num in icons + code, pre, samp, kbd */
+@noopentasks-color:        var(--spr-muted-color, #666); /* metabox tabs + num in icons + code, pre, samp, kbd */
+@wikiicons-border:         var(--spr-wikiicons-border, #CCC); /* usertools, breadcrumbs icons, pagetools box-hover */
 
 /* navigation left */
 @menu-margin-lg: 1.3rem;
 
 @quicksearch-button-color: @noopentasks-color; /* autosuggest, submit in quicksearch */
-@suggestion-zebra:         #EEE;
+@suggestion-zebra:         var(--spr-suggestion-zebra, #EEE);
 
 /* edit mode */
-@highlight-odd-ini_text:  fade(@ini_background, 95%);
-@highlight-even-ini_text: fade(@ini_text, 5%);
-@color-editBox:           #252525; // editmode for tables, revision states
+@highlight-odd-ini_text:  @spr_highlight_odd;
+@highlight-even-ini_text: @spr_highlight_even;
+@color-editBox:           @spr_text; // editmode for tables, revision states
 
 //@nolinkedicon-ini_background: fade(@ini_background_site, 10%);
 //@opacity-ini_nav_menu_color:  fade(@ini_nav_menu_color, 40%);
@@ -196,7 +196,7 @@ q {
 
 acronym {
     cursor: help;
-    border-bottom: dotted 1px @ini_text;
+    border-bottom: dotted 1px @spr_text;
 }
 
 *:focus {
@@ -420,7 +420,7 @@ nav > ul {
 
     html, body {
         font-family: @font_family_screen;
-        color: @ini_text;
+        color: @spr_text;
     }
 }
 

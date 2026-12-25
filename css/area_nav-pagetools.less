@@ -82,11 +82,11 @@ nav#dokuwiki__pagetools {
                 padding: 2px 0 2px 2px;
 
                 @media @screen_min-md {
-                    color: @ini_nav_menu_color;
+                    color: @spr_nav_menu_color;
                 }
 
                 @media @screen_max-md {
-                    color: @ini_existing;
+                    color: @spr_existing;
                 }
 
                 &::before {
@@ -102,8 +102,8 @@ nav#dokuwiki__pagetools {
                 &:focus {
                     box-shadow: @box-shadow;
                     background-image: none;
-                    background-color: @ini_background;
-                    color: @ini_existing;
+                    background-color: @spr_background;
+                    color: @spr_existing;
 
                     span {
                         position: relative;
@@ -113,7 +113,7 @@ nav#dokuwiki__pagetools {
                     }
 
                     svg {
-                        fill: @ini_existing;
+                        fill: @spr_existing;
                     }
                 }
 
@@ -133,11 +133,11 @@ nav#dokuwiki__pagetools {
                     margin: @page-tools_svg-space;
 
                     @media @screen_min-md {
-                        fill: @ini_nav_menu_color;
+                        fill: @spr_nav_menu_color;
                     }
 
                     @media @screen_max-md {
-                        fill: @ini_existing;
+                        fill: @spr_existing;
                     }
                 }
 
@@ -151,11 +151,11 @@ nav#dokuwiki__pagetools {
     &:hover {
         ul {
             box-shadow: @box-shadow; // @box-shadow-offset;
-            background-color: @ini_background;
+            background-color: @spr_background;
             border-color: @wikiicons-border;
 
             li {
-                color: @ini_existing;
+                color: @spr_existing;
 
                 a {
                     box-shadow: none;
@@ -166,7 +166,7 @@ nav#dokuwiki__pagetools {
                     svg {
                         border: solid 1px transparent;
                         border-radius: @ini_default_border_radius;
-                        fill: @ini_existing;
+                        fill: @spr_existing;
                         transition: @transition background-color, @transition border-color, @transition fill;
                     }
 
@@ -174,9 +174,9 @@ nav#dokuwiki__pagetools {
                     &:focus,
                     &:active {
                         svg {
-                            background-color: @ini_existing;
-                            border-color: @ini_existing;
-                            fill: @ini_background;
+                            background-color: @spr_existing;
+                            border-color: @spr_existing;
+                            fill: @spr_background;
                         }
                     }
 

@@ -13,6 +13,9 @@ $lang['direct_content_toggle']      = 'Change Content Width';
 
 $lang['adjunct_linked_logo_text']   = ' - homepage link';
 $lang['a11y_sidebartoggle']         = 'Show/Hide Navigation';
+$lang['theme_switch_light']         = 'Switch to light theme';
+$lang['theme_switch_dark']          = 'Switch to dark theme';
+$lang['theme_system']               = 'Use system color theme';
 
 $lang['nav-area-head']              = 'menus and quick search';
 $lang['head_magic_matcher']         = 'MagicMatcher';

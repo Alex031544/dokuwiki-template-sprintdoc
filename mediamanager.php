@@ -23,6 +23,7 @@ header('X-UA-Compatible: IE=edge,chrome=1');
     ?>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <?php include('tpl/theme-init.php'); ?>
     <?php tpl_metaheaders() ?>
     <?php
     /* + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + */
@@ -30,8 +31,6 @@ header('X-UA-Compatible: IE=edge,chrome=1');
     /* + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + */
     ?>
     <title><?php tpl_pagetitle() ?> [<?php echo strip_tags($conf['title']) ?>]</title>
-
-    <script type="text/javascript">(function(H){H.className=H.className.replace(/\bno-js\b/,'js')})(document.documentElement)</script>
 
     <?php
 
@@ -55,6 +54,12 @@ header('X-UA-Compatible: IE=edge,chrome=1');
 </head>
 
 <body>
+    <nav id="dokuwiki__usertools" class="nav-usertools theme-only">
+        <h6 class="sr-only" role="heading" aria-level="2"><?php echo $lang['user_tools']; ?></h6>
+        <ul>
+            <?php include('tpl/theme-toggle-items.php'); ?>
+        </ul>
+    </nav>
     <?php
 
 

@@ -76,10 +76,10 @@
             &.user {
                 position: relative;
                 display: table-cell;
-                background-color: @ini_background_site;
+                background-color: @spr_background_site;
                 border: solid 1px @wikiicons-border;
                 border-radius: @ini_default_border_radius; // @ini_default_border_radius vs. @fix_border-radius
-                color: @ini_text_webframe;
+                color: @spr_text_webframe;
                 padding-right: .3rem;
 
                 @media @screen_min-md {
@@ -119,9 +119,9 @@
                     position: relative;
                     height: 1rem; // for IE11
                     overflow: visible;
-                    background: @ini_nav_menu_hover_bg; // for removing bg-image
+                    background: @spr_nav_menu_hover_bg; // for removing bg-image
                     border: 0 none;
-                    color: @ini_nav_menu_hover_color;
+                    color: @spr_nav_menu_hover_color;
                     text-indent: 0;
                     font-size: inherit;
                     margin-right: -.3rem;
@@ -158,7 +158,7 @@
                         right: -1px;
                         width: auto;
                         opacity: 0;
-                        border: solid 1px @ini_nav_menu_hover_color;
+                        border: solid 1px @spr_nav_menu_hover_color;
                         border-radius: @ini_default_border_radius; // @ini_default_border_radius vs. @fix_border-radius
                         color: inherit;
                         transform: none;
@@ -167,17 +167,17 @@
                     &:hover,
                     &:focus,
                     &:active {
-                        background-color: @ini_nav_menu_hover_color;
-                        color: @ini_nav_menu_hover_bg;
+                        background-color: @spr_nav_menu_hover_color;
+                        color: @spr_nav_menu_hover_bg;
 
                         &::before {
                             opacity: 1;
-                            border-color: @ini_nav_menu_hover_color;
+                            border-color: @spr_nav_menu_hover_color;
                         }
 
                         bdi,
                         bdi:first-of-type {
-                            color: @ini_nav_menu_hover_bg;
+                            color: @spr_nav_menu_hover_bg;
                         }
                     }
                 }
@@ -227,11 +227,11 @@
 
             &:hover svg, &:focus svg {
                 transition: @transition fill;
-                fill: @ini_nav_menu_hover_bg;
+                fill: @spr_nav_menu_hover_bg;
             }
 
             svg {
-                fill: @ini_nav_menu_hover_color;
+                fill: @spr_nav_menu_hover_color;
                 height: @font-size-default + (@font-scale-factor * 4);
             }
 
@@ -301,7 +301,7 @@
                 overflow: hidden;
 
                 li.user {
-                    color: @ini_background_site;
+                    color: @spr_background_site;
 
                     bdi {
                         position: absolute;
@@ -311,30 +311,30 @@
 
                         &:before {
                             transition: @transition background-color;
-                            background-color: @ini_background_site;
-                            color: @ini_nav_menu_color;
+                            background-color: @spr_background_site;
+                            color: @spr_nav_menu_color;
                             text-indent: 0;
                         }
                     }
 
                     > a {
                         padding: 0 .2em;
-                        color: @ini_nav_menu_hover_bg;
+                        color: @spr_nav_menu_hover_bg;
 
                         bdi {
                             &:before {
-                                background-color: @ini_nav_menu_hover_bg;
-                                color: @ini_nav_menu_hover_color;
+                                background-color: @spr_nav_menu_hover_bg;
+                                color: @spr_nav_menu_hover_color;
                             }
                         }
 
                         &:hover {
-                            color: @ini_nav_menu_hover_color;
+                            color: @spr_nav_menu_hover_color;
 
                             bdi {
                                 &:before {
-                                    background-color: @ini_nav_menu_hover_color;
-                                    color: @ini_nav_menu_hover_bg;
+                                    background-color: @spr_nav_menu_hover_color;
+                                    color: @spr_nav_menu_hover_bg;
                                 }
                             }
                         }
