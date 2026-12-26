@@ -286,6 +286,19 @@ class Template {
             32, 32
         );
 
+        if (!$desktop && !$mobile && file_exists(__DIR__ . '/img/logo.svg')) {
+            $desktop = '<img ' . buildAttributes(array(
+                'class' => 'mobile-hide',
+                'src' => tpl_basedir() . 'img/logo.svg',
+                'alt' => $title,
+            )) . " />\n";
+            $mobile = '<img ' . buildAttributes(array(
+                'class' => 'mobile-only',
+                'src' => tpl_basedir() . 'img/logo.svg',
+                'alt' => $title,
+            )) . " />\n";
+        }
+
         // homepage logo should not link to itself (BITV accessibility requirement)
         if($linkit) {
             tpl_link(wl(), $desktop, 'accesskey="h" title="[H]"');
