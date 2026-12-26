@@ -36,7 +36,7 @@ $showSidebar =  true;
 ?>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<?php include('tpl/theme-init.php'); ?>
+<?php include(__DIR__ . '/tpl/theme-init.php'); ?>
 <?php tpl_metaheaders() ?>
 
 <title><?php tpl_pagetitle() ?> [<?php echo strip_tags($conf['title']) ?>]</title>

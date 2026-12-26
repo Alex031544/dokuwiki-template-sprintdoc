@@ -11,7 +11,7 @@ if (!defined('DOKU_INC')) die();
 <nav id="dokuwiki__usertools" class="nav-usertools <?php echo $navClass ?>">
     <h6 class="sr-only" role="heading" aria-level="2"><?php echo $lang['user_tools']; ?></h6>
     <ul>
-        <?php include('tpl/theme-toggle-items.php'); ?>
+        <?php include(__DIR__ . '/theme-toggle-items.php'); ?>
         <?php if ($conf['useacl']): ?>
             <?php
             try {

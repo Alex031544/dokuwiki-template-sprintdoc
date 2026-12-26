@@ -23,7 +23,7 @@ header('X-UA-Compatible: IE=edge,chrome=1');
     ?>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <?php include('tpl/theme-init.php'); ?>
+    <?php include(__DIR__ . '/tpl/theme-init.php'); ?>
     <?php tpl_metaheaders() ?>
     <?php
     /* + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + + */
@@ -57,7 +57,7 @@ header('X-UA-Compatible: IE=edge,chrome=1');
     <nav id="dokuwiki__usertools" class="nav-usertools theme-only">
         <h6 class="sr-only" role="heading" aria-level="2"><?php echo $lang['user_tools']; ?></h6>
         <ul>
-            <?php include('tpl/theme-toggle-items.php'); ?>
+            <?php include(__DIR__ . '/tpl/theme-toggle-items.php'); ?>
         </ul>
     </nav>
     <?php
