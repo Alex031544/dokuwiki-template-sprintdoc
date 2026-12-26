@@ -199,12 +199,9 @@
 }
 
 #dokuwiki__usertools.nav-usertools ul li.theme-control {
+    position: relative;
     display: inline-block;
     float: right;
-}
-
-#dokuwiki__usertools.nav-usertools ul li.theme-control[hidden] {
-    display: none !important;
 }
 
 #dokuwiki__usertools.nav-usertools ul li.theme-control > button {
@@ -212,35 +209,108 @@
     min-width: 2rem;
     min-height: 1.75rem;
     padding: .2rem;
+    background-image: none;
 }
 
 #dokuwiki__usertools.nav-usertools ul li.theme-control > button svg {
     width: 1.25rem;
     height: 1.25rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    fill: currentColor;
+    stroke: none;
     vertical-align: middle;
 }
 
 #dokuwiki__usertools.nav-usertools ul li.theme-control > button:hover svg,
 #dokuwiki__usertools.nav-usertools ul li.theme-control > button:focus svg {
-    fill: none;
-    stroke: currentColor;
+    fill: currentColor;
+    stroke: none;
 }
 
-.theme-toggle .theme-icon-sun {
+#dokuwiki__usertools.nav-usertools ul li.theme-control .theme-menu-toggle .theme-icon {
     display: none;
 }
 
-:root[data-theme="dark"] .theme-toggle .theme-icon-sun {
+:root[data-theme-state="light"] #dokuwiki__usertools.nav-usertools ul li.theme-control .theme-menu-toggle .theme-icon-light,
+:root[data-theme-state="dark"] #dokuwiki__usertools.nav-usertools ul li.theme-control .theme-menu-toggle .theme-icon-dark,
+:root[data-theme-state="system"] #dokuwiki__usertools.nav-usertools ul li.theme-control .theme-menu-toggle .theme-icon-system {
     display: block;
 }
 
-:root[data-theme="dark"] .theme-toggle .theme-icon-moon {
+#dokuwiki__usertools.nav-usertools ul li.theme-control .theme-menu {
+    position: absolute;
+    top: calc(100% + .4rem);
+    right: 0;
+    z-index: 1000;
+    display: block;
+    min-width: 9rem;
+    margin: 0;
+    padding: .35rem;
+    background-color: @spr_background;
+    border: 1px solid @spr_border;
+    border-radius: @fix_border-radius;
+    box-shadow: @box-shadow;
+}
+
+#dokuwiki__usertools.nav-usertools ul li.theme-control .theme-menu[hidden] {
     display: none;
+}
+
+#dokuwiki__usertools.nav-usertools ul li.theme-control .theme-menu-option {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 2rem;
+    margin: 0;
+    padding: .35rem .5rem;
+    border: 0;
+    border-radius: @fix_border-radius;
+    background-color: transparent;
+    background-image: none;
+    color: @spr_text;
+    font-size: @font-size-small;
+    line-height: 1.2;
+    text-align: left;
+    text-indent: 0;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+#dokuwiki__usertools.nav-usertools ul li.theme-control .theme-menu-option span {
+    display: inline;
+    color: inherit;
+    font-size: inherit;
+    text-indent: 0;
+}
+
+#dokuwiki__usertools.nav-usertools ul li.theme-control .theme-menu-option svg {
+    display: block;
+    width: 1rem;
+    height: 1rem;
+    min-width: 1rem;
+    margin-right: .5rem;
+    fill: currentColor;
+    stroke: none;
+}
+
+#dokuwiki__usertools.nav-usertools ul li.theme-control .theme-menu-option:hover,
+#dokuwiki__usertools.nav-usertools ul li.theme-control .theme-menu-option:focus {
+    background-color: @spr_background_alt;
+    border-color: transparent;
+    color: @spr_text;
+}
+
+#dokuwiki__usertools.nav-usertools ul li.theme-control .theme-menu-option:hover svg,
+#dokuwiki__usertools.nav-usertools ul li.theme-control .theme-menu-option:focus svg {
+    fill: currentColor;
+    stroke: none;
+}
+
+#dokuwiki__usertools.nav-usertools ul li.theme-control .theme-menu-option[aria-checked="true"],
+#dokuwiki__usertools.nav-usertools ul li.theme-control .theme-menu-option[aria-checked="true"]:hover,
+#dokuwiki__usertools.nav-usertools ul li.theme-control .theme-menu-option[aria-checked="true"]:focus {
+    background-color: @spr_nav_menu_hover_color;
+    color: @spr_nav_menu_hover_bg;
 }
 
 #dokuwiki__usertools.nav-usertools.theme-only {
@@ -252,6 +322,10 @@
     margin: 0;
 }
 
-#dokuwiki__usertools.nav-usertools.theme-only ul {
+#dokuwiki__usertools.nav-usertools.theme-only > ul {
     margin: 0;
+}
+
+.header-compact #dokuwiki__usertools.nav-usertools > ul {
+    overflow: visible;
 }
