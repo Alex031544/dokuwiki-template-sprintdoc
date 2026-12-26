@@ -24,10 +24,10 @@
         }
 
         > p {
-            color: @ini_nav_menu_color;
+            color: @spr_nav_menu_color;
 
             &.noissue {
-                color: @ini_text_webframe;
+                color: @spr_text_webframe;
 
                 * {
                     color: inherit;
@@ -41,10 +41,10 @@
         }
 
         li {
-            color: @ini_nav_menu_color;
+            color: @spr_nav_menu_color;
 
             > div {
-                color: @ini_text_webframe;
+                color: @spr_text_webframe;
             }
 
             &.toggler {
@@ -69,7 +69,7 @@
         &:link,
         &:visited {
             opacity: .9;
-            color: @ini_nav_menu_color;
+            color: @spr_nav_menu_color;
         }
 
         * {
@@ -91,7 +91,7 @@
             opacity: 1;
             border: 1px solid transparent;
             border-radius: @fix_border-radius;
-            color: @ini_nav_menu_color;
+            color: @spr_nav_menu_color;
             font-size: @font-size-head6;
             font-weight: normal;
             margin: -1px 0 @very-small-spacing;
@@ -110,14 +110,14 @@
             &:active {
                 position: relative; // always show label, even with collapsed sidebar
                 width: 100%;
-                background-color: @ini_nav_menu_hover_bg;
-                border-color: @ini_nav_menu_hover_color;
-                color: @ini_nav_menu_hover_color;
+                background-color: @spr_nav_menu_hover_bg;
+                border-color: @spr_nav_menu_hover_color;
+                color: @spr_nav_menu_hover_color;
                 text-decoration: none;
 
                 span.ico {
                     &:after {
-                        background-color: @ini_nav_menu_hover_color;
+                        background-color: @spr_nav_menu_hover_color;
                     }
 
                     strong {
@@ -126,7 +126,7 @@
 
                     svg {
                         path {
-                            fill: @ini_nav_menu_hover_color;
+                            fill: @spr_nav_menu_hover_color;
                         }
                     }
                 }
@@ -139,22 +139,22 @@
 
             /* + + +  toggle: open  + + + */
             &.is-open {
-                background-color: @ini_nav_menu_hover_color;
-                border-color: @ini_nav_menu_hover_color;
-                color: @ini_nav_menu_hover_bg;
+                background-color: @spr_nav_menu_hover_color;
+                border-color: @spr_nav_menu_hover_color;
+                color: @spr_nav_menu_hover_bg;
 
                 span.ico {
                     &:after {
-                        background-color: @ini_nav_menu_hover_bg;
+                        background-color: @spr_nav_menu_hover_bg;
                     }
 
                     strong {
-                        border-color: @ini_nav_menu_hover_bg;
+                        border-color: @spr_nav_menu_hover_bg;
                     }
 
                     svg {
                         path {
-                            fill: @ini_nav_menu_hover_bg;
+                            fill: @spr_nav_menu_hover_bg;
                         }
                     }
                 }
@@ -162,13 +162,13 @@
                 &:hover,
                 &:focus,
                 &:active {
-                    background-color: @ini_nav_menu_hover_bg;
-                    border-color: @ini_nav_menu_hover_color;
-                    color: @ini_nav_menu_hover_color;
+                    background-color: @spr_nav_menu_hover_bg;
+                    border-color: @spr_nav_menu_hover_color;
+                    color: @spr_nav_menu_hover_color;
 
                     span.ico {
                         &:after {
-                            background-color: @ini_nav_menu_hover_color;
+                            background-color: @spr_nav_menu_hover_color;
                         }
 
                         strong {
@@ -177,7 +177,7 @@
 
                         svg {
                             path {
-                                fill: @ini_nav_menu_hover_color;
+                                fill: @spr_nav_menu_hover_color;
                             }
                         }
                     }
@@ -205,7 +205,7 @@
                 bottom: auto;
                 height: @border-height;
                 width: 1px;
-                background-color: @ini_nav_menu_color;
+                background-color: @spr_nav_menu_color;
                 margin-top: -(@border-height / 2);
 
                 // wordbreak too late in IE 10
@@ -222,7 +222,7 @@
                 display: inline-block;
                 width: @icon-size * 0.98;
                 height: @icon-size * 0.98;
-                border: 2px solid fade(@ini_nav_menu_color, 80%);
+                border: 2px solid @spr_nav_menu_color_fade_80;
                 border-top-right-radius: 50%;
                 border-bottom-left-radius: 50%;
                 color: inherit;
@@ -240,7 +240,7 @@
                 height: @icon-size;
 
                 path {
-                    fill: @ini_nav_menu_color;
+                    fill: @spr_nav_menu_color;
                     transition: @transition all;
                 }
             }
@@ -328,7 +328,7 @@
             min-width: 45%;
             max-width: 90%;
             height: auto;
-            background: @ini_background_site;
+            background: @spr_background_site;
 
             > nav {
                 position: relative;

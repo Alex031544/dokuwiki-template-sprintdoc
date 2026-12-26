@@ -6,7 +6,7 @@
 #dokuwiki__content {
     a.folder {
         background: transparent url("svg.php?svg=down.svg&f=existing") right center no-repeat;
-        color: @ini_existing;
+        color: @spr_existing;
         padding-right: 20px;
 
         &.open {
@@ -16,7 +16,7 @@
 
     div.folded {
         box-shadow: @box-shadow-colored;
-        border: 1px solid fade(@ini_existing, 50%);
+        border: 1px solid @spr_existing_fade;
         border-radius: 0;
         margin-top: -.7rem;
         margin-bottom: .7rem;
@@ -28,6 +28,6 @@
     }
 
     span.folded {
-        border: 1px dotted @ini_border;
+        border: 1px dotted @spr_border;
     }
 }
