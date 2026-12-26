@@ -226,13 +226,22 @@
     stroke: none;
 }
 
-#dokuwiki__usertools.nav-usertools ul li.theme-control .theme-menu-toggle .theme-icon {
+#dokuwiki__usertools.nav-usertools ul li.theme-control .theme-menu-toggle .theme-icon-system {
+    display: block;
+}
+
+#dokuwiki__usertools.nav-usertools ul li.theme-control .theme-menu-toggle .theme-icon-light,
+#dokuwiki__usertools.nav-usertools ul li.theme-control .theme-menu-toggle .theme-icon-dark {
+    display: none;
+}
+
+:root[data-theme-state="light"] #dokuwiki__usertools.nav-usertools ul li.theme-control .theme-menu-toggle .theme-icon-system,
+:root[data-theme-state="dark"] #dokuwiki__usertools.nav-usertools ul li.theme-control .theme-menu-toggle .theme-icon-system {
     display: none;
 }
 
 :root[data-theme-state="light"] #dokuwiki__usertools.nav-usertools ul li.theme-control .theme-menu-toggle .theme-icon-light,
-:root[data-theme-state="dark"] #dokuwiki__usertools.nav-usertools ul li.theme-control .theme-menu-toggle .theme-icon-dark,
-:root[data-theme-state="system"] #dokuwiki__usertools.nav-usertools ul li.theme-control .theme-menu-toggle .theme-icon-system {
+:root[data-theme-state="dark"] #dokuwiki__usertools.nav-usertools ul li.theme-control .theme-menu-toggle .theme-icon-dark {
     display: block;
 }
 

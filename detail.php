@@ -23,7 +23,7 @@ $showSidebar =  true;
 
 ?>
 <!DOCTYPE html>
-<html class="edge no-js" lang="<?php echo $conf['lang'] ?>" dir="<?php echo $lang['direction'] ?>">
+<html class="edge no-js" data-theme-state="system" lang="<?php echo $conf['lang'] ?>" dir="<?php echo $lang['direction'] ?>">
 <head>
 <?php
 
