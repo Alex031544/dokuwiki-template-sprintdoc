@@ -295,7 +295,7 @@ class Template {
             32, 32
         );
 
-        if (!$desktop && !$mobile) {
+        if (!$desktop || !$mobile) {
             $compact = tpl_getConf('header_layout') === 'header-compact';
             $lightCandidates = $compact
                 ? array('logo-light-compact.svg', 'logo-light.svg', 'logo.svg')
@@ -307,27 +307,34 @@ class Template {
             $logoDark = self::getTemplateLogo($darkCandidates);
 
             if ($logoLight && $logoDark) {
-                $desktop = '<img ' . buildAttributes(array(
+                $templateDesktop = '<img ' . buildAttributes(array(
                     'class' => 'mobile-hide theme-logo-light',
                     'src' => $logoLight,
                     'alt' => $title,
                 )) . " />\n";
-                $desktop .= '<img ' . buildAttributes(array(
+                $templateDesktop .= '<img ' . buildAttributes(array(
                     'class' => 'mobile-hide theme-logo-dark',
                     'src' => $logoDark,
                     'alt' => $title,
                 )) . " />\n";
 
-                $mobile = '<img ' . buildAttributes(array(
+                $templateMobile = '<img ' . buildAttributes(array(
                     'class' => 'mobile-only theme-logo-light',
                     'src' => $logoLight,
                     'alt' => $title,
                 )) . " />\n";
-                $mobile .= '<img ' . buildAttributes(array(
+                $templateMobile .= '<img ' . buildAttributes(array(
                     'class' => 'mobile-only theme-logo-dark',
                     'src' => $logoDark,
                     'alt' => $title,
                 )) . " />\n";
+
+                if (!$desktop) {
+                    $desktop = $templateDesktop;
+                }
+                if (!$mobile) {
+                    $mobile = $templateMobile;
+                }
             }
         }
 
