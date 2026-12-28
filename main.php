@@ -39,7 +39,7 @@ $showSidebar =  true;
 <?php include(__DIR__ . '/tpl/theme-init.php'); ?>
 <?php tpl_metaheaders() ?>
 
-<title><?php tpl_pagetitle() ?> [<?php echo strip_tags($conf['title']) ?>]</title>
+<title><?php Template::getInstance()->pageTitle(); ?></title>
 
 <?php
     include('tpl/favicon_tiles.php');

@@ -153,6 +153,59 @@ class Template {
         return $header . $nav;
     }
 
+    public function pageTitle() {
+        global $ACT, $conf, $ID;
+
+        if ($ACT === 'show' && $this->nav !== 'sitemap') {
+            $sidebar = page_findnearest($conf['sidebar']);
+            if ($sidebar) {
+                $resolver = new \dokuwiki\File\PageResolver($sidebar);
+                $root = '';
+                $title = '';
+                $instructions = p_cached_instructions(wikiFN($sidebar), false, $sidebar);
+                $walk = function ($items) use (&$walk, &$root, &$title, $ID, $resolver) {
+                    foreach ($items as $instruction) {
+                        if (!is_array($instruction)) continue;
+                        if (!isset($instruction[0]) || !is_string($instruction[0])) {
+                            if ($walk($instruction)) return true;
+                            continue;
+                        }
+                        if ($instruction[0] === 'header' && $instruction[1][1] === 1) {
+                            $root = trim(explode('@', $instruction[1][0], 2)[0]);
+                            continue;
+                        }
+                        if ($instruction[0] === 'internallink') {
+                            $target = explode('?', $instruction[1][0], 2)[0];
+                            $linkedId = explode('#', $resolver->resolveId($target), 2)[0];
+                            if ($linkedId === $ID) {
+                                $label = is_string($instruction[1][1]) ? trim($instruction[1][1]) : '';
+                                if ($label === '' && useHeading('content')) {
+                                    $label = trim((string)p_get_first_heading($linkedId));
+                                }
+                                if ($label === '') $label = noNSorNS($linkedId);
+                                if ($root !== '' && $label !== '') {
+                                    $title = $root === $label ? $root : $root . ' | ' . $label;
+                                    return true;
+                                }
+                            }
+                        }
+                        if ($instruction[0] === 'nest' && $walk($instruction[1])) {
+                            return true;
+                        }
+                    }
+                    return false;
+                };
+                if ($instructions && $walk($instructions)) {
+                    echo hsc($title);
+                    return;
+                }
+            }
+        }
+
+        tpl_pagetitle();
+        echo ' [' . strip_tags($conf['title']) . ']';
+    }
+
     /**
      * Default class defining is the sidebar should collapse
      *
