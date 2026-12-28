@@ -4,11 +4,13 @@
 
 .breadcrumbs {
     position: relative;
-    min-height: @page-header_height;
+    display: flex;
+    align-items: center;
+    min-height: 2rem;
     box-sizing: border-box;
     background-color: @spr_background;
     border-bottom: 1px solid @spr_border_light;
-    padding: 1rem 1.8rem .2rem;
+    padding: .5rem 1rem;
 
     @media @screen_max-md {
         background-color: @spr_background_page_header;
@@ -24,6 +26,9 @@
     }
 
     > p {
+        order: 1;
+        flex: 1 1 auto;
+        min-width: 0;
         font-size: @font-size-small;
         margin: 0;
 
@@ -85,6 +90,14 @@
         bdi {
             padding: .1em .1em 0;
         }
+    }
+
+    > .page-attributes {
+        order: 2;
+        float: none;
+        flex: 0 0 auto;
+        margin: 0 0 0 auto;
+        padding-left: 1rem;
     }
 
     @media @screen_max-xxs {
