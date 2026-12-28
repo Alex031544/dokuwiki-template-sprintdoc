@@ -248,6 +248,15 @@ class Template {
         return '<' . $tag . ' ' . buildAttributes($attributes) . ' />' . "\n";
     }
 
+    protected static function getTemplateLogo(array $candidates) {
+        foreach ($candidates as $candidate) {
+            if (file_exists(__DIR__ . '/img/' . $candidate)) {
+                return tpl_basedir() . 'img/' . $candidate;
+            }
+        }
+        return '';
+    }
+
     /**
      * Embed the main logo
      *
@@ -286,31 +295,40 @@ class Template {
             32, 32
         );
 
-        if (!$desktop && !$mobile && file_exists(__DIR__ . '/img/logo-light.svg') && file_exists(__DIR__ . '/img/logo-dark.svg')) {
-            $logoLight = tpl_basedir() . 'img/logo-light.svg';
-            $logoDark = tpl_basedir() . 'img/logo-dark.svg';
+        if (!$desktop && !$mobile) {
+            $compact = tpl_getConf('header_layout') === 'header-compact';
+            $lightCandidates = $compact
+                ? array('logo-light-compact.svg', 'logo-light.svg', 'logo.svg')
+                : array('logo-light.svg', 'logo.svg');
+            $darkCandidates = $compact
+                ? array('logo-dark-compact.svg', 'logo-dark.svg', 'logo.svg')
+                : array('logo-dark.svg', 'logo.svg');
+            $logoLight = self::getTemplateLogo($lightCandidates);
+            $logoDark = self::getTemplateLogo($darkCandidates);
 
-            $desktop = '<img ' . buildAttributes(array(
-                'class' => 'mobile-hide theme-logo-light',
-                'src' => $logoLight,
-                'alt' => $title,
-            )) . " />\n";
-            $desktop .= '<img ' . buildAttributes(array(
-                'class' => 'mobile-hide theme-logo-dark',
-                'src' => $logoDark,
-                'alt' => $title,
-            )) . " />\n";
+            if ($logoLight && $logoDark) {
+                $desktop = '<img ' . buildAttributes(array(
+                    'class' => 'mobile-hide theme-logo-light',
+                    'src' => $logoLight,
+                    'alt' => $title,
+                )) . " />\n";
+                $desktop .= '<img ' . buildAttributes(array(
+                    'class' => 'mobile-hide theme-logo-dark',
+                    'src' => $logoDark,
+                    'alt' => $title,
+                )) . " />\n";
 
-            $mobile = '<img ' . buildAttributes(array(
-                'class' => 'mobile-only theme-logo-light',
-                'src' => $logoLight,
-                'alt' => $title,
-            )) . " />\n";
-            $mobile .= '<img ' . buildAttributes(array(
-                'class' => 'mobile-only theme-logo-dark',
-                'src' => $logoDark,
-                'alt' => $title,
-            )) . " />\n";
+                $mobile = '<img ' . buildAttributes(array(
+                    'class' => 'mobile-only theme-logo-light',
+                    'src' => $logoLight,
+                    'alt' => $title,
+                )) . " />\n";
+                $mobile .= '<img ' . buildAttributes(array(
+                    'class' => 'mobile-only theme-logo-dark',
+                    'src' => $logoDark,
+                    'alt' => $title,
+                )) . " />\n";
+            }
         }
 
         // homepage logo should not link to itself (BITV accessibility requirement)
