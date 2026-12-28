@@ -366,6 +366,14 @@ ol ol ol ol ol {
 
 /* + + +  tables   + + + */
 .dokuwiki {
+    .page ol li,
+    .page li .li,
+    .page ul li,
+    .aside li .li,
+    .aside ul li {
+        color: inherit;  // was @ini_text (#252525) before the theme PR
+    }
+
     table.inline tr:hover {
         th {
             background-color: @spr_background_alt_fade_50;
