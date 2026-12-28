@@ -28,10 +28,13 @@
         margin: 0;
 
         @media @screen_max-xs{
-            width: 1px;
+            width: auto;
+            padding-right: 2rem;
             position: relative;
             overflow: hidden;
             height: 1.6rem;
+            white-space: nowrap;
+            text-overflow: ellipsis;
         }
 
         * {
@@ -39,7 +42,8 @@
         }
 
         .bchead {
-            .sr-only();
+            margin-right: .35rem;
+            color: @spr_text;
         }
 
         span.home {
@@ -80,6 +84,12 @@
 
         bdi {
             padding: .1em .1em 0;
+        }
+    }
+
+    @media @screen_max-xxs {
+        > p {
+            padding-right: 0;
         }
     }
 }
