@@ -13,14 +13,13 @@ use dokuwiki\template\sprintdoc\Template;
 if(!defined('DOKU_INC')) die();
 
 // standard favicon
-echo Template::getResizedImgTag(
-    'link',
-    array(
-        'rel' => 'shortcut icon',
-        'href' => array('wiki:favicon.ico', 'wiki:favicon.png', 'wiki:logo-square.png')
-    ),
-    0, 0 // no scaling
-);
+echo '<link rel="shortcut icon" href="' . tpl_getMediaFile(array(
+    ':wiki:favicon.ico',
+    ':favicon.ico',
+    ':wiki:favicon.png',
+    ':wiki:logo-square.png',
+    'images/favicon.ico'
+)) . '" />' . NL;
 
 // square apple icons
 foreach(array(57, 60, 72, 76, 114, 120, 144, 152, 180) as $size) {
