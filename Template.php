@@ -23,6 +23,8 @@ class Template {
     /** @var string the type of special navigation to use */
     protected $nav = '';
 
+    protected $sidebarPages = array();
+
 
     /**
      * Get the singleton instance
@@ -153,57 +155,117 @@ class Template {
         return $header . $nav;
     }
 
-    public function pageTitle() {
-        global $ACT, $conf, $ID;
+    protected function getSidebarPage() {
+        global $conf, $ID;
 
-        if ($ACT === 'show' && $this->nav !== 'sitemap') {
-            $sidebar = page_findnearest($conf['sidebar']);
-            if ($sidebar) {
-                $resolver = new \dokuwiki\File\PageResolver($sidebar);
-                $root = '';
-                $title = '';
-                $instructions = p_cached_instructions(wikiFN($sidebar), false, $sidebar);
-                $walk = function ($items) use (&$walk, &$root, &$title, $ID, $resolver) {
-                    foreach ($items as $instruction) {
-                        if (!is_array($instruction)) continue;
-                        if (!isset($instruction[0]) || !is_string($instruction[0])) {
-                            if ($walk($instruction)) return true;
-                            continue;
-                        }
-                        if ($instruction[0] === 'header' && $instruction[1][1] === 1) {
-                            $root = trim(explode('@', $instruction[1][0], 2)[0]);
-                            continue;
-                        }
-                        if ($instruction[0] === 'internallink') {
-                            $target = explode('?', $instruction[1][0], 2)[0];
-                            $linkedId = explode('#', $resolver->resolveId($target), 2)[0];
-                            if ($linkedId === $ID) {
-                                $label = is_string($instruction[1][1]) ? trim($instruction[1][1]) : '';
-                                if ($label === '' && useHeading('content')) {
-                                    $label = trim((string)p_get_first_heading($linkedId));
-                                }
-                                if ($label === '') $label = noNSorNS($linkedId);
-                                if ($root !== '' && $label !== '') {
-                                    $title = $root === $label ? $root : $root . ' | ' . $label;
-                                    return true;
-                                }
+        if (array_key_exists($ID, $this->sidebarPages)) return $this->sidebarPages[$ID];
+        $this->sidebarPages[$ID] = null;
+        if ($this->nav === 'sitemap') return null;
+
+        $sidebar = page_findnearest($conf['sidebar']);
+        if (!$sidebar) return null;
+
+        $resolver = new \dokuwiki\File\PageResolver($sidebar);
+        $root = '';
+        $level = 0;
+        $links = array();
+        $result = null;
+        $instructions = p_cached_instructions(wikiFN($sidebar), false, $sidebar);
+        $walk = function ($items) use (&$walk, &$root, &$level, &$links, &$result, $ID, $resolver) {
+            foreach ($items as $instruction) {
+                if (!is_array($instruction)) continue;
+                if (!isset($instruction[0]) || !is_string($instruction[0])) {
+                    if ($walk($instruction)) return true;
+                    continue;
+                }
+                if ($instruction[0] === 'header' && $instruction[1][1] === 1) {
+                    $root = trim(explode('@', $instruction[1][0], 2)[0]);
+                    $level = 0;
+                    $links = array();
+                    continue;
+                }
+                if ($instruction[0] === 'listu_open' || $instruction[0] === 'listo_open') {
+                    $level++;
+                    continue;
+                }
+                if ($instruction[0] === 'listu_close' || $instruction[0] === 'listo_close') {
+                    $level = max(0, $level - 1);
+                    continue;
+                }
+                if ($instruction[0] === 'listitem_open') {
+                    foreach (array_keys($links) as $key) {
+                        if ($key >= $level) unset($links[$key]);
+                    }
+                    continue;
+                }
+                if ($instruction[0] === 'internallink') {
+                    $target = explode('?', $instruction[1][0], 2)[0];
+                    $linkedId = explode('#', $resolver->resolveId($target), 2)[0];
+                    $label = is_string($instruction[1][1]) ? trim($instruction[1][1]) : '';
+                    if ($label === '' && useHeading('content')) {
+                        $label = trim((string)p_get_first_heading($linkedId));
+                    }
+                    if ($label === '') $label = noNSorNS($linkedId);
+                    $links[$level] = array('id' => $linkedId, 'label' => $label);
+                    if ($linkedId === $ID && $root !== '' && $label !== '') {
+                        $path = array();
+                        if ($level === 0) {
+                            $path[] = $links[$level];
+                        } else {
+                            for ($i = 1; $i <= $level; $i++) {
+                                if (isset($links[$i])) $path[] = $links[$i];
                             }
                         }
-                        if ($instruction[0] === 'nest' && $walk($instruction[1])) {
-                            return true;
-                        }
+                        $result = array('root' => $root, 'label' => $label, 'path' => $path);
+                        return true;
                     }
-                    return false;
-                };
-                if ($instructions && $walk($instructions)) {
-                    echo hsc($title);
-                    return;
                 }
+                if ($instruction[0] === 'nest' && $walk($instruction[1])) {
+                    return true;
+                }
+            }
+            return false;
+        };
+        if ($instructions && $walk($instructions)) {
+            $this->sidebarPages[$ID] = $result;
+        }
+        return $this->sidebarPages[$ID];
+    }
+
+    public function pageTitle() {
+        global $ACT, $conf;
+
+        if ($ACT === 'show') {
+            $page = $this->getSidebarPage();
+            if ($page) {
+                $title = $page['root'] === $page['label']
+                    ? $page['root']
+                    : $page['root'] . ' | ' . $page['label'];
+                echo hsc($title);
+                return;
             }
         }
 
         tpl_pagetitle();
         echo ' [' . strip_tags($conf['title']) . ']';
+    }
+
+    public function youAreHere() {
+        global $ACT, $conf, $lang;
+
+        if (!$conf['youarehere']) return false;
+        if ($ACT === 'show' && !defined('DOKU_MEDIADETAIL')) {
+            $page = $this->getSidebarPage();
+            if ($page && !empty($page['path'])) {
+                echo '<span class="bchead">' . $lang['youarehere'] . ' </span>';
+                echo '<span class="home">' . tpl_pagelink(':' . $conf['start'], null, true) . '</span>';
+                foreach ($page['path'] as $crumb) {
+                    echo ' » ' . tpl_pagelink($crumb['id'], $crumb['label'], true);
+                }
+                return true;
+            }
+        }
+        return tpl_youarehere();
     }
 
     /**
