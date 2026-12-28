@@ -15,7 +15,7 @@
                 left: 0;
                 display: inline-block;
                 max-width: 100%;
-                color: @ini_button_color;
+                color: @spr_button_color;
                 margin: 0 auto 1.4em;
 
                 &::before {
@@ -25,7 +25,7 @@
                     display: block;
                     width: 100%;
                     box-sizing: border-box;
-                    background: @ini_button_background;
+                    background: @spr_button_background;
                     line-height: @line-height-default;
                     padding: @margin-small;
                 }
@@ -33,7 +33,7 @@
                 img {
                     margin: 0;
                     display: block;
-                    border: 1px dotted @ini_background_site;
+                    border: 1px dotted @spr_background_site;
                     position: relative;
                 }
 
@@ -47,7 +47,7 @@
                     }
 
                     img {
-                        border: 1px solid @ini_button_background;
+                        border: 1px solid @spr_button_background;
                     }
                 }
             }
@@ -59,8 +59,8 @@
     div.img_detail {
         @media screen {
             /* vertical minus margin of .img-detail corresponds to the padding of .page */
-            background-color: @ini_background_page_header;
-            border: solid @ini_border_light;
+            background-color: @spr_background_page_header;
+            border: solid @spr_border_light;
             border-width: 1px 0;
             margin: @margin-default -(@margin-default);
 
@@ -96,8 +96,8 @@
             }
 
             dt {
-                background-color: @ini_highlight;
-                color: @ini_highlight_text;
+                background-color: @spr_highlight;
+                color: @spr_highlight_text;
 
                 @media @screen_min-xs {
                     width: 33.3%;
@@ -127,7 +127,7 @@
             }
 
             iframe {
-                border: solid @ini_button_background;
+                border: solid @spr_button_background;
                 border-width: 1px 0;
                 margin: 0;
                 padding: 0;

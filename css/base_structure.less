@@ -195,7 +195,7 @@
         .row > .col-xs-12 {
             position: relative;
             width: 100%;
-            background-color: #fff;
+            background-color: @spr_background;
         }
     }
 
@@ -204,6 +204,7 @@
             .row > .col-xs-12 {
                 width: @ini_site_width;
                 float: right;
+                align-self: flex-end;
             }
         }
     }
@@ -213,6 +214,7 @@
             .row > .col-xs-12 {
                 width: auto;
                 float: none;
+                align-self: stretch;
             }
         }
 
@@ -288,5 +290,64 @@
                 padding-right: 2rem;
             }
         }
+    }
+}
+
+@media screen {
+    #dokuwiki__site {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    #dokuwiki__site > .page-wrapper {
+        display: flex;
+        flex: 1 0 auto;
+        flex-direction: column;
+    }
+
+    #dokuwiki__site > .page-wrapper > .content {
+        display: flex;
+        flex: 1 0 auto;
+        flex-direction: column;
+
+        > .container {
+            display: flex;
+            flex: 1 0 auto;
+            flex-direction: column;
+
+            > .row {
+                display: flex;
+                flex: 1 0 auto;
+                flex-direction: column;
+
+                &::before,
+                &::after {
+                    display: none;
+                }
+
+                > .col-xs-12 {
+                    display: flex;
+                    flex: 1 0 auto;
+                    flex-direction: column;
+
+                    > #dokuwiki__content {
+                        flex: 1 0 auto;
+                    }
+
+                    > .page-footer {
+                        flex-shrink: 0;
+                    }
+                }
+            }
+        }
+    }
+
+    #dokuwiki__site > #dokuwiki__footer {
+        flex-shrink: 0;
+    }
+
+    body > .no {
+        display: none;
     }
 }

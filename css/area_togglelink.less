@@ -25,10 +25,10 @@
 
             width: @margin-default;
             height: 100%;
-            background-color: @ini_button_background;
-            border: solid 1px @ini_button_background;
+            background-color: @spr_button_background;
+            border: solid 1px @spr_button_background;
             border-radius: @ini_default_border_radius 0 0 @ini_default_border_radius; // @ini_default_border_radius vs. @fix_border-radius
-            color: @ini_button_color;
+            color: @spr_button_color;
             text-decoration: none;
             transition: @transition color, @transition background-color, @transition border-color;
 
@@ -51,9 +51,9 @@
             &:hover,
             &:focus,
             &:active {
-                background-color: @ini_button_color;
-                border-color: @ini_button_background;
-                color: @ini_button_background;
+                background-color: @spr_button_color;
+                border-color: @spr_button_background;
+                color: @spr_button_background;
                 text-decoration: none;
 
                 * {
@@ -72,8 +72,8 @@
             left: 0;
 
             a {
-                background-color: @ini_button_background;
-                border-color: @ini_button_background;
+                background-color: @spr_button_background;
+                border-color: @spr_button_background;
                 border-radius: 0 @ini_default_border_radius @ini_default_border_radius 0; // @ini_default_border_radius vs. @fix_border-radius
 
                 &::before {
@@ -89,7 +89,7 @@
                 &:hover,
                 &:focus,
                 &:active {
-                    background-color: @ini_button_color;
+                    background-color: @spr_button_color;
 
                     &::before {
                         opacity: 0;

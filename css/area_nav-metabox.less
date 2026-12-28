@@ -39,7 +39,7 @@
         top: 0;
 
         ul.meta-tabs > li > a {
-            border-top-color: @ini_background_site;
+            border-top-color: @spr_background_site;
             border-bottom-color: @noopentasks-border;
             border-radius: 0 0 @ini_default_border_radius @ini_default_border_radius;
 
@@ -121,20 +121,20 @@
                 transition: @transition background-color, @transition border-color, @transition color;
 
                 @media @screen_min-md {
-                    background-color: @ini_background_site;
+                    background-color: @spr_background_site;
                     border: 1px solid @noopentasks-border;
-                    border-bottom-color: @ini_background_site;
+                    border-bottom-color: @spr_background_site;
                     border-radius: @ini_default_border_radius @ini_default_border_radius 0 0; // @ini_default_border_radius vs. @fix_border-radius
-                    color: @ini_nav_menu_color;
+                    color: @spr_nav_menu_color;
                     margin-left: 4px;
                     padding: .3em 1rem .1em;
                 }
 
                 @media @screen_max-md {
-                    background-color: @ini_background;
+                    background-color: @spr_background;
                     top: 0;
-                    border: 1px solid @ini_existing;
-                    color: @ini_existing;
+                    border: 1px solid @spr_existing;
+                    color: @spr_existing;
                     margin-top: .2rem;
                     margin-left: 0;
                     padding: .2em .3rem;
@@ -158,15 +158,15 @@
                     text-decoration: none;
 
                     @media @screen_min-md {
-                        background-color: @ini_background;
-                        border-color: @ini_existing;
-                        color: @ini_existing;
+                        background-color: @spr_background;
+                        border-color: @spr_existing;
+                        color: @spr_existing;
                     }
 
                     @media @screen_max-md {
-                        background-color: @ini_existing;
-                        border-color: @ini_background;
-                        color: @ini_background;
+                        background-color: @spr_existing;
+                        border-color: @spr_background;
+                        color: @spr_background;
                     }
                 }
             }
@@ -174,16 +174,16 @@
             &.active {
                 > a {
                     cursor: default;
-                    background-color: @ini_background;
-                    border-color: @ini_existing;
-                    border-bottom-color: @ini_background;
-                    color: @ini_existing;
+                    background-color: @spr_background;
+                    border-color: @spr_existing;
+                    border-bottom-color: @spr_background;
+                    color: @spr_existing;
 
                     @media @screen_max-md {
-                        background-color: @ini_existing;
-                        border-bottom-color: @ini_existing;
+                        background-color: @spr_existing;
+                        border-bottom-color: @spr_existing;
                         border-radius: 0;
-                        color: @ini_background;
+                        color: @spr_background;
                     }
                 }
             }
@@ -205,8 +205,8 @@
             right: 0;
             display: none;
             width: 100%;
-            background-color: @ini_background;
-            border: 1px solid @ini_existing;
+            background-color: @spr_background;
+            border: 1px solid @spr_existing;
 
             @media @screen_min-xs {
                 min-width: 20em;
@@ -221,7 +221,7 @@
             }
 
             a {
-                color: @ini_existing;
+                color: @spr_existing;
             }
 
             > div {
@@ -298,7 +298,7 @@
                             width: 4px;
                             height: 4px;
                             overflow: hidden;
-                            background-color: @ini_existing;
+                            background-color: @spr_existing;
                         }
                     }
                 }
@@ -393,9 +393,9 @@
                 vertical-align: text-top;
 
                 button {
-                    background: @ini_button_background;
-                    border-color: @ini_button_background;
-                    color: @ini_button_color;
+                    background: @spr_button_background;
+                    border-color: @spr_button_background;
+                    color: @spr_button_color;
                     font-size: @font-size-small;
                     padding: .2em .3em;
 
@@ -412,8 +412,8 @@
                     &:hover,
                     &:focus,
                     &:active {
-                        background: @ini_button_color;
-                        color: @ini_button_background;
+                        background: @spr_button_color;
+                        color: @spr_button_background;
                     }
                 }
             }
