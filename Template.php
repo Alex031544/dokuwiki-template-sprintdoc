@@ -286,15 +286,29 @@ class Template {
             32, 32
         );
 
-        if (!$desktop && !$mobile && file_exists(__DIR__ . '/img/logo.svg')) {
+        if (!$desktop && !$mobile && file_exists(__DIR__ . '/img/logo-light.svg') && file_exists(__DIR__ . '/img/logo-dark.svg')) {
+            $logoLight = tpl_basedir() . 'img/logo-light.svg';
+            $logoDark = tpl_basedir() . 'img/logo-dark.svg';
+
             $desktop = '<img ' . buildAttributes(array(
-                'class' => 'mobile-hide',
-                'src' => tpl_basedir() . 'img/logo.svg',
+                'class' => 'mobile-hide theme-logo-light',
+                'src' => $logoLight,
                 'alt' => $title,
             )) . " />\n";
+            $desktop .= '<img ' . buildAttributes(array(
+                'class' => 'mobile-hide theme-logo-dark',
+                'src' => $logoDark,
+                'alt' => $title,
+            )) . " />\n";
+
             $mobile = '<img ' . buildAttributes(array(
-                'class' => 'mobile-only',
-                'src' => tpl_basedir() . 'img/logo.svg',
+                'class' => 'mobile-only theme-logo-light',
+                'src' => $logoLight,
+                'alt' => $title,
+            )) . " />\n";
+            $mobile .= '<img ' . buildAttributes(array(
+                'class' => 'mobile-only theme-logo-dark',
+                'src' => $logoDark,
                 'alt' => $title,
             )) . " />\n";
         }

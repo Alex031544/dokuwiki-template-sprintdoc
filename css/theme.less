@@ -338,3 +338,29 @@
 .header-compact #dokuwiki__usertools.nav-usertools > ul {
     overflow: visible;
 }
+
+.logo .theme-logo-dark {
+    display: none;
+}
+
+:root[data-theme="dark"] .logo .theme-logo-light {
+    display: none;
+}
+
+:root[data-theme="dark"] .logo .theme-logo-dark.mobile-hide {
+    display: inline-block;
+}
+
+:root[data-theme="dark"] .logo .theme-logo-dark.mobile-only {
+    display: none;
+}
+
+@media @screen_max-md {
+    :root[data-theme="dark"] .logo .theme-logo-dark.mobile-hide {
+        display: none;
+    }
+
+    :root[data-theme="dark"] .logo .theme-logo-dark.mobile-only {
+        display: inline-block;
+    }
+}
